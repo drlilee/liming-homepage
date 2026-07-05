@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>李明 | 全栈开发者</title>
+  <style>
+    /* Reset & Base */
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background-color: #0a0a0f;
+      color: #e4e4e7;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Background decoration */
+    .bg-glow {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: -1;
+      pointer-events: none;
+    }
+    .bg-glow::before,
+    .bg-glow::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.3;
+    }
+    .bg-glow::before {
+      width: 500px;
+      height: 500px;
+      background: #6366f1;
+      top: -10%;
+      left: -5%;
+    }
+    .bg-glow::after {
+      width: 400px;
+      height: 400px;
+      background: #06b6d4;
+      bottom: -10%;
+      right: -5%;
+    }
+
+    /* Container */
+    .container {
+      width: 100%;
+      max-width: 720px;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    /* Avatar */
+    .avatar {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #6366f1, #06b6d4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.5rem;
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: #fff;
+      box-shadow: 0 0 40px rgba(99, 102, 241, 0.3);
+      user-select: none;
+    }
+
+    /* Name & Title */
+    .name {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+      background: linear-gradient(to right, #e4e4e7, #a1a1aa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .title {
+      font-size: 1.15rem;
+      color: #a1a1aa;
+      margin-bottom: 0.5rem;
+    }
+    .subtitle {
+      font-size: 0.95rem;
+      color: #71717a;
+      margin-bottom: 2rem;
+    }
+
+    /* Divider */
+    .divider {
+      width: 48px;
+      height: 3px;
+      background: linear-gradient(to right, #6366f1, #06b6d4);
+      border-radius: 4px;
+      margin: 2rem auto;
+    }
+
+    /* Bio */
+    .bio {
+      font-size: 1.05rem;
+      color: #a1a1aa;
+      margin-bottom: 2rem;
+      max-width: 520px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Skills */
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-bottom: 2.5rem;
+    }
+    .skill-tag {
+      padding: 0.45rem 1.1rem;
+      border-radius: 9999px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      background: rgba(99, 102, 241, 0.12);
+      color: #a5b4fc;
+      border: 1px solid rgba(99, 102, 241, 0.25);
+      transition: all 0.25s ease;
+    }
+    .skill-tag:hover {
+      background: rgba(99, 102, 241, 0.25);
+      border-color: rgba(99, 102, 241, 0.5);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 16px rgba(99, 102, 241, 0.2);
+    }
+
+    /* Links */
+    .links {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.85rem;
+    }
+    .link-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #a1a1aa;
+      text-decoration: none;
+      font-size: 0.95rem;
+      padding: 0.7rem 1.6rem;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      transition: all 0.25s ease;
+      min-width: 240px;
+      justify-content: center;
+    }
+    .link-item:hover {
+      color: #e4e4e7;
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(99, 102, 241, 0.35);
+      transform: translateY(-1px);
+    }
+    .link-item svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 3rem;
+      font-size: 0.82rem;
+      color: #52525b;
+    }
+
+    /* Responsive */
+    @media (max-width: 480px) {
+      .container { padding: 1.5rem; }
+      .name { font-size: 1.9rem; }
+      .avatar { width: 96px; height: 96px; font-size: 2.2rem; }
+      .link-item { min-width: unset; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-glow"></div>
+
+  <div class="container">
+    <!-- Avatar -->
+    <div class="avatar">李</div>
+
+    <!-- Name -->
+    <h1 class="name">李明</h1>
+    <p class="title">全栈开发者</p>
+    <p class="subtitle">React &middot; Node.js</p>
+
+    <div class="divider"></div>
+
+    <!-- Bio -->
+    <p class="bio">
+      热爱用代码创造价值。专注于构建高性能、用户体验优秀的 Web 应用。
+      擅长从零搭建项目，也乐于探索前沿技术。
+    </p>
+
+    <!-- Skills -->
+    <div class="skills">
+      <span class="skill-tag">React</span>
+      <span class="skill-tag">Node.js</span>
+      <span class="skill-tag">TypeScript</span>
+      <span class="skill-tag">Python</span>
+    </div>
+
+    <!-- Links -->
+    <div class="links">
+      <a class="link-item" href="https://github.com/liming" target="_blank" rel="noopener noreferrer">
+        <!-- GitHub icon -->
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.335-1.755-1.335-1.755-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12 24 5.37 18.63 0 12 0z"/>
+        </svg>
+        github.com/liming
+      </a>
+    </div>
+
+    <p class="footer">&copy; 2026 李明 &mdash; Built with care</p>
+  </div>
+</body>
+</html>
